@@ -1,0 +1,39 @@
+# ============================================================
+# hsv_params.yaml
+# Parametros de vision (HSV + IPM) calibrados el dia del lab
+# Proyecto CapyTown - RC-2 - Robot Yahboom MicroROS-Pi5
+# ============================================================
+detector_carril:
+  ros__parameters:
+
+    # --- Segmentacion HSV: AMARILLO (eje central) ---
+    # Se define por su tono (H) con minimos de saturacion y brillo
+    amarillo_h_min: 15
+    amarillo_h_max: 45
+    amarillo_s_min: 40
+    amarillo_v_min: 196
+
+    # --- Segmentacion HSV: BLANCO (borde derecho) ---
+    # Baja saturacion (S) y alto brillo (V); tono libre (0-180)
+    blanco_s_max: 22
+    blanco_v_min: 191
+
+    # --- Filtro de contornos ---
+    area_minima: 300        # px: descarta blobs de ruido
+    relacion_largo_blanco: 2.0   # exige forma alargada (descarta charcos)
+
+    # --- IPM: 4 esquinas del trapecio (en % de la imagen, 0.0 a 1.0) ---
+    # Orden: TL (sup-izq), TR (sup-der), BR (inf-der), BL (inf-izq)
+    ipm_tl: [0.01, 0.31]
+    ipm_tr: [0.90, 0.30]
+    ipm_br: [0.95, 0.99]
+    ipm_bl: [0.00, 1.00]
+
+    # --- Vista de pajaro (BEV) ---
+    bev_ancho: 420          # px
+    bev_alto: 400           # px
+    px_per_meter: 600.0     # escala pixeles -> metros
+    lane_width_m: 0.21      # ancho de carril nominal CapyTown (m)
+
+    # --- Visualizacion ---
+    brillo: 0.65            # solo oscurece la vista humana

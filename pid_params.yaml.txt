@@ -1,0 +1,27 @@
+# ============================================================
+# pid_params.yaml
+# Parametros del controlador (PD + trim) y de las curvas
+# Proyecto CapyTown - RC-2 - Robot Yahboom MicroROS-Pi5
+# ============================================================
+detector_carril:
+  ros__parameters:
+
+    # --- Controlador PD ---
+    kp: 0.003               # ganancia proporcional
+    ki: 0.0                 # integral (no usado; sesgo via trim)
+    kd: 0.0                 # ganancia derivativa
+    trim: 0.0               # compensacion de sesgo mecanico (rad/s)
+
+    # --- Velocidades ---
+    velocidad_lineal: 0.10  # m/s (velocidad de crucero)
+    w_max: 1.0              # rad/s (saturacion velocidad angular)
+
+    # --- Comportamiento en curva ---
+    ancho_carril_asumido: 0.50  # fraccion de la BEV si solo ve amarillo
+    espera_curva: 2.4       # s: retardo antes de iniciar el giro
+    w_curva: 0.60           # rad/s: velocidad del giro a la izquierda
+    borde_seguro: 0.22      # fraccion izq. para proteccion anti-pisado
+
+    # --- Conteo de vueltas ---
+    giros_por_vuelta: 4
+    total_vueltas: 3
